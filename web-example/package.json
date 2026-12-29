@@ -2,22 +2,22 @@
   "name": "umbra-midnight-wallet-web-example",
   "private": true,
   "type": "module",
-  "description": "A web page that runs ../midnight-wallet on a deployed UmbraDB",
+  "description": "A web page that runs midnight-wallet on a deployed UmbraDB",
   "scripts": {
-    "wallet": "cd ../midnight-wallet && yarn install && yarn turbo run dist --filter=@midnightntwrk/wallet-sdk-umbradb-sync --filter=@midnightntwrk/wallet-sdk",
     "build": "vite build web",
     "preview": "vite preview web",
     "typecheck": "tsc --noEmit && tsc --noEmit -p web/tsconfig.json"
   },
   "dependencies": {
-    "@midnightntwrk/ledger-v8": "file:../midnight-wallet/node_modules/@midnightntwrk/ledger-v8",
-    "@midnightntwrk/ledger-v9": "file:../midnight-wallet/node_modules/@midnightntwrk/ledger-v9",
-    "@midnightntwrk/wallet-sdk": "file:../midnight-wallet/packages/wallet-sdk",
-    "@midnightntwrk/wallet-sdk-umbradb-sync": "file:../midnight-wallet/packages/umbradb-sync",
+    "@midnightntwrk/ledger-v8": "8.1.3",
+    "@midnightntwrk/ledger-v9": "1.0.2",
+    "@midnightntwrk/wallet-sdk": "2.0.1",
+    "@midnightntwrk/wallet-sdk-umbradb-sync": "https://github.com/midnight-experiments/midnight-wallet/releases/download/umbradb-sync-0.0.2/midnightntwrk-wallet-sdk-umbradb-sync-0.0.2.tgz",
     "@scure/bip39": "2.4.0",
-    "buffer": "file:../midnight-wallet/node_modules/buffer",
-    "effect": "file:../midnight-wallet/node_modules/effect",
-    "rxjs": "file:../midnight-wallet/node_modules/rxjs"
+    "assert": "2.1.0",
+    "buffer": "6.0.3",
+    "effect": "3.22.6",
+    "rxjs": "7.8.2"
   },
   "devDependencies": {
     "@types/node": "24.19.4",

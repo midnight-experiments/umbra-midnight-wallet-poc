@@ -1,20 +1,20 @@
 # Web example
 
 A web page where you create or open a Midnight wallet on Preprod. Each wallet can sync in one of two ways: from UmbraDB, with
-the `../midnight-wallet` folder of this repository, or from the midnight-indexer, as the official midnight-wallet does. The
-page is live at https://preprod.midnight-wallet.umbradb.com.
+the package [`wallet-sdk-umbradb-sync`](https://github.com/midnight-experiments/midnight-wallet/tree/main/packages/umbradb-sync),
+or from the midnight-indexer, as the official midnight-wallet does. The page is live at
+https://preprod.midnight-wallet.umbradb.com.
 
-Once, in this folder, with Node 24 and yarn:
+Once, in this folder, with Node 24:
 
 ```bash
-npm run wallet      # installs and builds ../midnight-wallet
 npm install
 ```
 
 ## The page
 
 `web/` is the page: files alone, no server of its own. Each wallet runs whole in a worker of the browser: its keys,
-its sync, its proofs. The page asks for a mnemonic, or makes one, and for the package: midnight-wallet-umbradb (this one, on
+its sync, its proofs. The page asks for a mnemonic, or makes one, and for the kind of wallet: midnight-wallet-umbradb (on
 UmbraDB) or midnight-wallet (classic, on the midnight-indexer). Addresses and token types show short; a click copies the
 whole. The look is the Midnight design system's (`web/design/README.md`).
 

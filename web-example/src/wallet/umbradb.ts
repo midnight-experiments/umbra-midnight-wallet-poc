@@ -1,4 +1,4 @@
-/** midnight-wallet on UmbraDB: the SDK's facade with this repository's package, and no midnight-indexer. */
+/** midnight-wallet on UmbraDB: the SDK's facade with the package wallet-sdk-umbradb-sync, and no midnight-indexer. */
 import {
   type DefaultConfiguration,
   DefaultForkSchedule,
