@@ -64,6 +64,7 @@ export const readAccount = async (kind: WalletKind, { umbradbUrl, indexerHttpUrl
       const [state, chain] = await Promise.all([contractState(umbradbUrl, address), json(`${umbradbUrl}/chain/parameters`) as Promise<{ parameters: string } | undefined>]);
       return [state, chain?.parameters];
     }
+    if (indexerHttpUrl === undefined) throw new Error('This page names no midnight-indexer, which the classic wallet reads');
     const query = `query Passport { contractAction(address: "${address}") { state } block { ledgerParameters } }`;
     const { data } = (await json(indexerHttpUrl, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ query }) })) as {
       data?: { contractAction?: { state: string }; block?: { ledgerParameters: string } };

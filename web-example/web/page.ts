@@ -8,6 +8,8 @@ import { type Cell, chip, copyOnClick, shortAddress, shortHex, showRows, withChi
 
 const find = <E extends HTMLElement>(selector: string, from: ParentNode = document): E => from.querySelector(selector) as E;
 const kinds: Readonly<Record<WalletKind, string>> = { umbradb: 'midnight-wallet-umbradb', reference: 'midnight-wallet (classic)' };
+// The classic wallet reads a midnight-indexer: a page that names none does not offer it.
+if (addressesFrom(import.meta.env).indexerHttpUrl === undefined) for (const offer of document.querySelectorAll('.classic')) offer.remove();
 const partNames: Readonly<Record<PartName, string>> = { unshielded: 'Unshielded', shielded: 'Shielded', dust: 'Dust' };
 const parts: readonly PartName[] = ['unshielded', 'shielded', 'dust'];
 

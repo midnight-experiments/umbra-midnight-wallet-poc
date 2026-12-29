@@ -13,7 +13,7 @@ const root = import.meta.dirname;
 /** The page reaches its own files and the wallet's servers, and nothing else: the browser refuses the rest. */
 const headersFor = (mode: string): Readonly<Record<string, string>> => {
   const { umbradbUrl, nodeHttpUrl, indexerHttpUrl, proverUrl } = addressesFrom({ ...loadEnv(mode, root), ...process.env });
-  const origins = [umbradbUrl, nodeHttpUrl, indexerHttpUrl, ...(proverUrl === '' ? [] : [proverUrl])].map((url) => new URL(url).origin);
+  const origins = [umbradbUrl, nodeHttpUrl, indexerHttpUrl ?? '', proverUrl].filter((url) => url !== '').map((url) => new URL(url).origin);
   const reached = [...new Set(origins.flatMap((origin) => [origin, origin.replace(/^http/, 'ws')]))].join(' ');
   return {
     'Content-Security-Policy': `default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; font-src 'self'; worker-src 'self' blob:; connect-src 'self' ${reached}; frame-ancestors 'none'; base-uri 'none'; form-action 'none'`,

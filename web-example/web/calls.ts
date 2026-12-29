@@ -12,7 +12,7 @@ const addresses = addressesFrom(import.meta.env);
 const servers: readonly (readonly [Destination, string])[] = [
   ['umbradb', addresses.umbradbUrl],
   ['node', addresses.nodeHttpUrl],
-  ['indexer', addresses.indexerHttpUrl],
+  ...(addresses.indexerHttpUrl === undefined ? [] : [['indexer', addresses.indexerHttpUrl] as const]),
   ...(addresses.proverUrl === '' ? [] : [['prover', addresses.proverUrl] as const]),
   ['page', self.location.origin],
 ];

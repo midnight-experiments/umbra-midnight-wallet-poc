@@ -28,7 +28,7 @@
         <div class="intro">
           <h1>@midnightntwrk/<wbr />midnight-wallet <span>UmbraDB version</span></h1>
           <p>This page shows how this alternative package works.</p>
-          <p>You can create wallets here through <strong>midnight-wallet-umbradb</strong> or the classic <strong>midnight-wallet</strong>.</p>
+          <p>You can create wallets here through <strong>midnight-wallet-umbradb</strong><span class="classic"> or the classic <strong>midnight-wallet</strong></span>.</p>
           <svg aria-hidden="true"><use href="#mark" /></svg>
         </div>
         <form id="start" autocomplete="off">
@@ -51,7 +51,7 @@
           <fieldset class="kinds">
             <legend>Package</legend>
             <label><input type="radio" name="kind" value="umbradb" checked /><span><strong>midnight-wallet-umbradb</strong><small>Reads UmbraDB. First sync in seconds.</small></span></label>
-            <label><input type="radio" name="kind" value="reference" /><span><strong>midnight-wallet (classic)</strong><small>Reads the midnight-indexer. First sync about 17 minutes.</small></span></label>
+            <label class="classic"><input type="radio" name="kind" value="reference" /><span><strong>midnight-wallet (classic)</strong><small>Reads the midnight-indexer. First sync about 17 minutes.</small></span></label>
           </fieldset>
           <button class="primary">Start wallet</button>
         </form>
