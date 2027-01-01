@@ -18,7 +18,7 @@ import { existsSync } from 'node:fs';
 
 const networkId = 'preprod';
 const umbradbUrl = 'https://preprod.umbradb.com';
-const nodeUrl = 'https://rpc.preprod.shielded.tools';
+const nodeUrl = 'https://preprod-rpc.zkdojo.com';
 
 if (existsSync('.env')) process.loadEnvFile('.env');
 const words = (process.env.MNEMONIC_WALLET ?? '').trim().split(/\s+/).join(' ');

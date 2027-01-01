@@ -1,8 +1,8 @@
 # Web example
 
-A web page where you create or open a Midnight wallet on Preprod. Each wallet can sync in one of two ways: from UmbraDB, with
-the package [`wallet-sdk-umbradb-sync`](https://github.com/midnight-experiments/midnight-wallet/tree/main/packages/umbradb-sync),
-or from the midnight-indexer, as the official midnight-wallet does. The page is live at
+A web page where you create or open a Midnight wallet on Preprod. Each wallet syncs from UmbraDB, with the package
+[`wallet-sdk-umbradb-sync`](https://github.com/midnight-experiments/midnight-wallet/tree/main/packages/umbradb-sync). A build
+that names a midnight-indexer also offers the official midnight-wallet, to compare the two. The page is live at
 https://preprod.midnight-wallet.umbradb.com.
 
 Once, in this folder, with Node 24:
@@ -15,8 +15,8 @@ npm install
 
 `web/` is the page: files alone, no server of its own. Each wallet runs whole in a worker of the browser: its keys,
 its sync, its proofs. The page asks for a mnemonic, or makes one, and for the kind of wallet: midnight-wallet-umbradb (on
-UmbraDB) or midnight-wallet (classic, on the midnight-indexer). Addresses and token types show short; a click copies the
-whole. The look is the Midnight design system's (`web/design/README.md`).
+UmbraDB) or, with `VITE_INDEXER_URL` set, midnight-wallet (classic, on that midnight-indexer). Addresses and token types
+show short; a click copies the whole. The look is the Midnight design system's (`web/design/README.md`).
 
 ```bash
 node web/fetch-keys.mjs      # once: the public proving keys, into web/public/keys
@@ -48,7 +48,8 @@ Put `web/dist` on any host that serves files over https, at the root or in a fol
 - **Proving keys**: `web/public/keys` (19 public files, 42 MB) goes along, as their own host answers no page. The page
   loads one when a proof needs it and checks it against the hash the ledger declares.
 
-Build settings, all optional: `VITE_UMBRADB_URL` (`https://preprod.umbradb.com`), `VITE_NODE_URL`, `VITE_INDEXER_URL`,
+Build settings, all optional: `VITE_UMBRADB_URL` (`https://preprod.umbradb.com`), `VITE_NODE_URL`
+(`https://preprod-rpc.zkdojo.com`), `VITE_INDEXER_URL` (none: no classic wallet; its address is readable in the page),
 `VITE_NETWORK_ID`, and `VITE_PROOF_SERVER_URL`: a proof server in place of the page's own prover. It is faster, and learns
 the private inputs of every proof.
 
