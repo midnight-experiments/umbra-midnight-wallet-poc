@@ -8,7 +8,7 @@
   },
   "dependencies": {
     "@midnightntwrk/wallet-sdk": "2.0.1",
-    "@midnightntwrk/wallet-sdk-umbradb-sync": "https://github.com/midnight-experiments/midnight-wallet/releases/download/umbradb-sync-0.0.2/midnightntwrk-wallet-sdk-umbradb-sync-0.0.2.tgz",
+    "@midnightntwrk/wallet-sdk-umbradb-sync": "https://github.com/midnight-experiments/midnight-wallet/releases/download/umbradb-sync-0.0.3/midnightntwrk-wallet-sdk-umbradb-sync-0.0.3.tgz",
     "@scure/bip39": "2.4.0"
   }
 }

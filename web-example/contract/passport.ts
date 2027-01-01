@@ -5,9 +5,9 @@
  * The call is proved before the wallet adds its coins: proving pads the call, the wallet's signature covers the padding,
  * and the node refuses a transaction signed before (error 175).
  */
-import { createUnprovenCallTxFromInitialStates } from '@midnight-ntwrk/midnight-js-contracts';
-import { CompiledContract } from '@midnight-ntwrk/midnight-js-protocol/v9/compact-js';
-import { ContractState } from '@midnight-ntwrk/midnight-js-protocol/v9/compact-runtime';
+import { createUnprovenCallTxFromInitialStates } from '@midnightntwrk/midnight-js-contracts';
+import { CompiledContract } from '@midnightntwrk/midnight-js-protocol/v9/compact-js';
+import { ContractState } from '@midnightntwrk/midnight-js-protocol/v9/compact-runtime';
 import { LedgerParameters, type ProvingProvider, Transaction, ZswapChainState } from '@midnightntwrk/ledger-v9';
 import {
   createVerifierKey,
@@ -15,7 +15,7 @@ import {
   SerializedLedgerParameters,
   SerializedZswapChainState,
   ZKConfigProvider,
-} from '@midnight-ntwrk/midnight-js-types';
+} from '@midnightntwrk/midnight-js-types';
 import { sealCoin } from './passport/coin-note.ts';
 import { Contract, ledger } from './passport/managed/contract/index.js';
 
@@ -50,7 +50,7 @@ class VerifierKeys extends ZKConfigProvider<DepositCircuit> {
   override getVerifierKey = async (circuit: DepositCircuit) => createVerifierKey(await this.#read(circuit));
   override getProverKey = (): Promise<never> => Promise.reject(new Error('building a call reads no proving key'));
   override getZKIR = (): Promise<never> => Promise.reject(new Error('building a call reads no circuit'));
-  override getArtifactRuntimeVersion = (): Promise<string> => Promise.resolve('0.21.0');
+  override getArtifactRuntimeVersion = (): Promise<string> => Promise.resolve('0.22.0');
 }
 
 const bytesOf = (hex: string): Uint8Array => Uint8Array.from(hex.match(/../g) ?? [], (pair) => Number.parseInt(pair, 16));
