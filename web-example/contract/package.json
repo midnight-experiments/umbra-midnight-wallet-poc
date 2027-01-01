@@ -3,10 +3,10 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@midnight-ntwrk/compact-runtime": "0.21.0",
-    "@midnight-ntwrk/midnight-js-contracts": "https://github.com/midnight-experiments/midnight-js/releases/download/v5.0.1-umbradb.1/midnight-ntwrk-midnight-js-contracts-5.0.1-umbradb.1.tgz",
-    "@midnight-ntwrk/midnight-js-protocol": "5.0.1",
-    "@midnight-ntwrk/midnight-js-types": "https://github.com/midnight-experiments/midnight-js/releases/download/v5.0.1-umbradb.1/midnight-ntwrk-midnight-js-types-5.0.1-umbradb.1.tgz",
+    "@midnight-ntwrk/compact-runtime": "0.22.0",
+    "@midnightntwrk/midnight-js-contracts": "https://github.com/midnight-experiments/midnight-js/releases/download/v6.0.0-umbradb.1/midnightntwrk-midnight-js-contracts-6.0.0-umbradb.1.tgz",
+    "@midnightntwrk/midnight-js-protocol": "6.0.0",
+    "@midnightntwrk/midnight-js-types": "https://github.com/midnight-experiments/midnight-js/releases/download/v6.0.0-umbradb.1/midnightntwrk-midnight-js-types-6.0.0-umbradb.1.tgz",
     "assert": "2.1.0"
   }
 }
